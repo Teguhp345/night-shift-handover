@@ -5,7 +5,7 @@
 - Start: 2027-01-01 13:46 WIB
 - Stop: 2027-01-01 15:36 WIB (total 1 hour 49 minutes 51 seconds)
 - Prepared before the start: repository with the brief, sample data, and `.gitignore` (commits of 31 December 2026); subdomain with HTTPS and Nginx pointing to port 3030; working rules for the AI assistant. No service code was written before the start.
-- Also before the start: I read the brief and sample data, and briefly discussed the approach with Claude, including whether to use an AI model.
+- Also before the start: I read the brief and sample data, and briefly discussed the approach with Claude, including whether to use an AI model. I had not decided at that point. The design and all service code were done within the recorded time.
 
 ## What I built
 
