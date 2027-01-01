@@ -1,0 +1,34 @@
+:root { --ink: #1c2430; --muted: #5b6675; --line: #d5dbe3; --bg: #f5f7f9; --act: #b3261e; --pending: #8a5a00; --fyi: #45617d; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 52rem; padding: 1rem; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, sans-serif; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
+h3 { font-size: 1rem; margin: 0; overflow-wrap: anywhere; }
+p { margin: .3rem 0; }
+.muted { color: var(--muted); }
+form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .75rem 0 .5rem; }
+input, button, textarea { font: inherit; color: inherit; border: 1px solid #8793a1; border-radius: 6px; padding: .4rem .7rem; background: #fff; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .6; }
+#submit { background: var(--ink); color: #fff; }
+#mornings { display: flex; flex-wrap: wrap; gap: .4rem; }
+#mornings button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+:focus-visible { outline: 3px solid #2f6fdb; outline-offset: 2px; }
+#status { min-height: 1.5rem; margin-top: 1rem; }
+#error, .warning { border-left: 4px solid var(--act); background: #fff; padding: .6rem .9rem; margin: .5rem 0; }
+.warning { border-color: var(--pending); }
+.item { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--fyi); border-radius: 6px; padding: .6rem .9rem; margin: .5rem 0; }
+.act .item { border-left-color: var(--act); }
+.pending .item { border-left-color: var(--pending); }
+.act h2, #error { color: var(--act); }
+.head { display: flex; justify-content: space-between; gap: .75rem; align-items: baseline; }
+.state { flex: none; font-size: .8rem; border: 1px solid var(--line); border-radius: 99px; padding: .05rem .6rem; color: var(--muted); }
+.next { font-weight: 600; }
+.flags { margin: .3rem 0; padding-left: 1.1rem; font-size: .9rem; color: #6b4500; }
+.item details { margin-top: .4rem; font-size: .9rem; }
+summary { cursor: pointer; }
+.source { border-top: 1px solid var(--line); padding: .5rem 0; }
+.source pre { margin: .2rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+#input { margin: 2rem 0; }
+#input label { display: block; margin-top: .75rem; }
+textarea { width: 100%; font: 13px/1.4 ui-monospace, monospace; }

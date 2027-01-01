@@ -1,0 +1,25 @@
+{
+  "hotel": { "id": "demo-jkt", "name": "Demo Hotel Jakarta", "timezone": "+07:00" },
+  "events": [
+    {
+      "id": "demo_1",
+      "timestamp": "2026-08-10T23:30:00+07:00",
+      "type": "maintenance",
+      "room": "301",
+      "guest": null,
+      "description": "Aircon leaking water. Technician needed.",
+      "status": "unresolved"
+    },
+    {
+      "id": "demo_2",
+      "timestamp": "2026-08-12T02:00:00+07:00",
+      "type": "maintenance",
+      "room": "301",
+      "guest": null,
+      "description": "Aircon fixed by vendor.",
+      "status": "resolved"
+    }
+  ],
+  "proseText": "## Night of Tue 11 Aug → morning Wed 12 Aug\n- Kamar 502 deposit belum dibayar.\n- 503房 漏水，还没修好。\n",
+  "morningDate": "2026-08-12"
+}

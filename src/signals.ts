@@ -12,7 +12,7 @@ const clean = (text: string) => text.replace(/no[- ]?show/gi, "noshow");
 function closedState(text: string): "yes" | "negated" | "none" {
   let result: "negated" | "none" = "none";
   for (const m of text.matchAll(CLOSED)) {
-    if (!NEGATION.test(text.slice(0, m.index))) return "yes";
+    if (!NEGATION.test(text.slice(Math.max(0, m.index - 40), m.index))) return "yes";
     result = "negated";
   }
   return result;

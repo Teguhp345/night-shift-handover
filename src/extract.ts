@@ -13,7 +13,7 @@ export function findRooms(text: string): string[] {
   for (const m of text.matchAll(BARE)) {
     const n = m[1]!;
     if (/^(19|20)\d\d$/.test(n)) continue;
-    if (MONEY_BEFORE.test(text.slice(0, m.index)) || UNIT_AFTER.test(text.slice(m.index + n.length))) continue;
+    if (MONEY_BEFORE.test(text.slice(Math.max(0, m.index - 8), m.index)) || UNIT_AFTER.test(text.slice(m.index + n.length, m.index + n.length + 12))) continue;
     found.push({ at: m.index, room: n });
   }
   return [...new Set(found.sort((a, b) => a.at - b.at).map((f) => f.room))];

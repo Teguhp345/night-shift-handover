@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Night-shift handover</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Night-shift handover</h1>
+    <p id="hotel" class="muted"></p>
+    <form id="form">
+      <label for="date">Handover morning</label>
+      <input type="date" id="date" required>
+      <button type="submit" id="submit">Show handover</button>
+    </form>
+    <div id="mornings" role="group" aria-label="Mornings with logged entries"></div>
+  </header>
+
+  <main>
+    <div id="status" role="status" aria-live="polite"></div>
+    <div id="error" role="alert" hidden>
+      <p id="error-text"></p>
+      <button type="button" id="retry">Try again</button>
+    </div>
+    <div id="result" hidden></div>
+  </main>
+
+  <details id="input">
+    <summary>Use other input data</summary>
+    <p class="muted">The sample hotel's data is loaded by default. Replace it here to test another feed.</p>
+    <label for="events">Hotel and events (JSON, same layout as <code>events.json</code>)</label>
+    <textarea id="events" rows="10" spellcheck="false"></textarea>
+    <label for="prose">Free-text night log</label>
+    <textarea id="prose" rows="10" spellcheck="false"></textarea>
+  </details>
+  <script src="app.js"></script>
+</body>
+</html>
