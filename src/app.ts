@@ -1,5 +1,5 @@
 import Fastify, { type FastifyInstance } from "fastify";
-import { normalize } from "./normalize.js";
+import { createHandover } from "./handover.js";
 import { requestSchema } from "./schema.js";
 
 const BODY_LIMIT = 2 * 1024 * 1024;
@@ -33,16 +33,14 @@ export function buildApp(options: { logLevel?: string } = {}): FastifyInstance {
       });
     }
     const input = parsed.data;
-    const { entries, warnings, excluded } = normalize(input);
-    request.log.info(
-      { stage: "normalize", hotelId: input.hotel.id, morningDate: input.morningDate, entries: entries.length, excluded, warnings: warnings.length },
-      "input normalized",
-    );
-    if (input.events.length === 0 && input.proseText.trim() === "") {
-      return { morningDate: input.morningDate, items: [], sources: {}, warnings: ["No input received; verify the feed."] };
-    }
-    // Stage 2 replaces this. Until then, fail loudly instead of returning an empty handover.
-    return reply.code(501).send({ error: "not_implemented", message: "Handover rules are not implemented yet.", requestId: request.id });
+    const result = createHandover(input);
+    // One line per handover: which hotel, which night, and why each item was classified as it was.
+    request.log.info({
+      stage: "handover", hotelId: input.hotel.id, morningDate: input.morningDate,
+      entries: result.entries, excludedAfterCutoff: result.excluded,
+      warnings: result.handover.warnings.length, notShown: result.handover.notShown, decisions: result.decisions,
+    }, "handover generated");
+    return result.handover;
   });
 
   return app;

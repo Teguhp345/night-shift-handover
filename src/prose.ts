@@ -114,6 +114,22 @@ function splitLines(text: string): Line[] {
   return lines;
 }
 
+/** One paragraph may cover several rooms: start a new excerpt where a sentence or line opens with another room. */
+function splitByRoom(block: string): string[] {
+  const parts: string[] = [];
+  let start = 0;
+  let room: string | undefined;
+  for (const m of block.matchAll(/(?:^|(?<=[.!?])\s+|(?<=[。！？])\s*|[\r\n]+\s*)(?:(?:room|kamar|房间?)\s*)?(\d{3,4})(?!\d|[.,:]\d)/giu)) {
+    if (room !== undefined && m[1] !== room) {
+      parts.push(block.slice(start, m.index));
+      start = m.index;
+    }
+    room = m[1];
+  }
+  parts.push(block.slice(start));
+  return parts.map((p) => p.trim()).filter(Boolean);
+}
+
 function isNightHeading(line: string): boolean {
   if (BULLET.test(line) || findDates(line).length === 0) return false;
   if (HEADING.test(line)) return true;
@@ -136,8 +152,9 @@ export function parseProse(text: string, requestedMorning: string): ProseResult 
 
   const close = () => {
     if (!open) return;
-    const excerpt = text.slice(open.start, open.end).trim();
-    if (excerpt) entries.push({ id: `prose_${String(entries.length + 1).padStart(3, "0")}`, text: excerpt, morning });
+    for (const part of splitByRoom(text.slice(open.start, open.end))) {
+      entries.push({ id: `prose_${String(entries.length + 1).padStart(3, "0")}`, text: part, morning });
+    }
     open = null;
   };
 

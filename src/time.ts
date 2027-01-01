@@ -51,3 +51,8 @@ export function morningOf(epoch: number, tz: string): string {
   const localDate = new Date(epoch + offsetMs(epoch, tz)).toISOString().slice(0, 10);
   return epoch <= shiftEnd(localDate, tz) ? localDate : addDays(localDate, 1);
 }
+
+/** Local wall-clock time as "YYYY-MM-DDTHH:MM". */
+export function localTime(epoch: number, tz: string): string {
+  return new Date(epoch + offsetMs(epoch, tz)).toISOString().slice(0, 16);
+}

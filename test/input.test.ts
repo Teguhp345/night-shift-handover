@@ -35,9 +35,8 @@ test("rejects invalid input with 400", async () => {
 test("empty feed returns a warning, not an all-clear", async () => {
   const res = await post({ ...sampleRequest("2026-05-30"), events: [], proseText: "  \n" });
   assert.equal(res.statusCode, 200);
-  assert.deepEqual(res.json(), {
-    morningDate: "2026-05-30", items: [], sources: {}, warnings: ["No input received; verify the feed."],
-  });
+  const body = res.json();
+  assert.deepEqual([body.items, body.sources, body.warnings], [[], {}, ["No input received; verify the feed."]]);
 });
 
 test("shift boundary is 07:00 in the hotel timezone", () => {
